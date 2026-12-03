@@ -1,17 +1,15 @@
 def start():
-    gamemode = input("normal or hardcore?\n")
     print("\nTEXTROIDVANIA")
-    print("")
+    print("you are in a dungeon or something and you must escape\n")
 
 
 def createWorld():
     world = {
-        "status": 'playing',
+        "status": "playing",
         "player": {
             "inventory": [],
-            "checks": [],
             "location": "start"
-        }
+        },
         "map": {
             "start": {
                 "about": "the room you started in",
@@ -39,7 +37,7 @@ def createWorld():
             },
             "right-key-room": {
                 "about": "a room with a key and a door leading down",
-                "item": "key1",
+                "item": "key 1",
                 "next": {
                     "down": "right-blank-2"
                 }
@@ -52,7 +50,7 @@ def createWorld():
                 }
             },
             "dash": {
-                "about": "a room with a stone pedestal engraved with a gust of wind and a door leading left",
+                "about": "a room with an orb engraved with a gust of wind and a door leading left",
                 "item": "dash",
                 "next": {
                     "left": "right-blank-3"
@@ -88,14 +86,14 @@ def createWorld():
                 }
             },
             "wings": {
-                "about": "a room with a stone pedestal engraved with a pair of wings and a door leading right",
+                "about": "a room with an orb engraved with a pair of wings and a door leading right",
                 "item": "wings",
                 "next": {
                     "right": "up-blank-2"
                 }
             },
             "mirrorwalk": {
-                "about": "a room with a stone pedestal engraved with a mirror and a door leading left",
+                "about": "a room with an orb engraved with a mirror and a door leading left",
                 "item": "mirrorwalk",
                 "next": {
                     "left": "up-blank-3"
@@ -117,7 +115,7 @@ def createWorld():
             },
             "left-key-room": {
                 "about": "a room with a key and a door leading right",
-                "item": "key2",
+                "item": "key 2",
                 "next": {
                     "right": "left-dash-check"
                 }
@@ -125,7 +123,8 @@ def createWorld():
             "mirrorwalk-check-1": {
                 "about": "a room with a door leading up and a mirror, through which you can see a larger room",
                 "next": {
-                    "up": "start"
+                    "up": "start",
+                    "inspect mirror": "mirror-room"
                 }
             },
             "mirror-room": {
@@ -138,12 +137,16 @@ def createWorld():
             "mirrorwalk-check-2": {
                 "about": "a room with a door leading down and a mirror, through which you can see a larger room",
                 "next": {
-                    "down": "win-room"
+                    "down": "win-room",
+                    "inspect mirror": "mirror-room"
                 }
             },
             "win-room": {
-                "about": "a room with a trophy",
-                "item": "win"
+                "about": "a room with a stairway to the surface",
+                "next": {
+                    "go up": "surface"
+                }
             }
         }
     }
+    return world
