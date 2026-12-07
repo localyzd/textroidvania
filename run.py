@@ -27,7 +27,7 @@ def renderEnd(cworld):
         win += f"\ndoors kicked open: {cworld["player"]["door-tries"]["kicked-in"]}"
         win += f"\ninputs given: {cworld["inputs"]}"
         if cworld["inputs"] == 25:
-            win += "\nyou used the smallest amount of inputs possible!"
+            win += "\nYOU USED THE SMALLEST AMOUNT OF INPUTS POSSIBLE!"
         else:
             win += f"\nyou used {cworld["inputs"] - 25} more inputs than the minimum!"
         print(win)
