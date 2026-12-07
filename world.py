@@ -1,5 +1,5 @@
 def start():
-    print("\nTEXTROIDVANIA")
+    print("\n\nTEXTROIDVANIA")
     print("you are in a dungeon or something and you must escape\n")
 
 

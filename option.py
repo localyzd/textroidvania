@@ -14,6 +14,9 @@ def getOptions(cworld):
 
 
 def update(cworld, command):
+    # if command == "win":
+    #     cworld["status"] = "won"
+    #     return cworld
     if cworld["player"]["location"] == "right-blank-3":
         if command == "up":
             cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["up"]
@@ -70,6 +73,20 @@ def update(cworld, command):
         else:
             print("invalid option")
             return "retry"
+    elif cworld["player"]["location"] == "left-dash-check":
+        if command == "right":
+            cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["right"]
+        elif command == "left":
+            if "dash" in cworld["player"]["inventory"]:
+                cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["left"]
+            else:
+                print("you can't get over the gap")
+                return "retry"
+        elif command == "quit":
+            cworld["status"] = "quitting"
+        else:
+            print("invalid option")
+            return "retry"
     elif cworld["player"]["location"] == "mirrorwalk-check-1":
         if command == "up":
             cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["up"]
@@ -84,33 +101,16 @@ def update(cworld, command):
         else:
             print("invalid option")
             return "retry"
-    elif command == "up":
+    elif command == "up" or command == "down" or command == "left" or command == "right" or command == "inspect mirror" or command == "top" or command == "bottom" or command == "go up":
         if command in cworld["map"][cworld["player"]["location"]]["next"]:
             cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"][command]
-    elif command == "down":
-        if command in cworld["map"][cworld["player"]["location"]]["next"]:
-            cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"][command]
-    elif command == "left":
-        if command in cworld["map"][cworld["player"]["location"]]["next"]:
-            cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"][command]
-    elif command == "right":
-        if command in cworld["map"][cworld["player"]["location"]]["next"]:
-            cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"][command]
-    elif command == "inspect mirror":
-        if command in cworld["map"][cworld["player"]["location"]]["next"]:
-            cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"][command]
-    elif command == "top":
-        if command in cworld["map"][cworld["player"]["location"]]["next"]:
-            cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"][command]
-    elif command == "bottom":
-        if command in cworld["map"][cworld["player"]["location"]]["next"]:
-            cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"][command]
-    elif command == "go up":
-        if command in cworld["map"][cworld["player"]["location"]]["next"]:
-            cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"][command]
+        else:
+            print("invalid option")
+            return "retry"
     elif command == "take item":
         try:
             cworld["player"]["inventory"].append(cworld["map"][cworld["player"]["location"]]["item"])
+            cworld["map"][cworld["player"]["location"]]["item"] = ""
         except KeyError:
             print("invalid option")
             return "retry"
