@@ -121,4 +121,5 @@ def update(cworld, command):
         return "retry"
     if cworld["player"]["location"] == "surface":
         cworld["status"] = "won"
+    cworld["inputs"] += 1
     return cworld

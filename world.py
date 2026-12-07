@@ -6,6 +6,7 @@ def start():
 def createWorld():
     world = {
         "status": "playing",
+        "inputs": 0,
         "player": {
             "inventory": [],
             "location": "start"
