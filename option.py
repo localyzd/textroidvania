@@ -24,8 +24,25 @@ def update(cworld, command):
             if "key 1" in cworld["player"]["inventory"]:
                 cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["right"]
             else:
-                print("the door is locked")
-                return "retry"
+                if cworld["player"]["door-tries"]["rb3"] == 0:
+                    print("the door is locked")
+                    cworld["player"]["door-tries"]["rb3"] += 1
+                    return "retry"
+                elif cworld["player"]["door-tries"]["rb3"] == 1:
+                    print("the door is still locked")
+                    cworld["player"]["door-tries"]["rb3"] += 1
+                    return "retry"
+                elif cworld["player"]["door-tries"]["rb3"] == 2:
+                    print("i said its still locked")
+                    cworld["player"]["door-tries"]["rb3"] += 1
+                    return "retry"
+                elif cworld["player"]["door-tries"]["rb3"] == 3:
+                    print("okay okay fine. you kick the door open. geez.")
+                    cworld["player"]["door-tries"]["rb3"] += 1
+                    cworld["player"]["door-tries"]["kicked-in"] += 1
+                    cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["right"]
+                elif cworld["player"]["door-tries"]["rb3"] == 4:
+                    cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["right"]
         elif command == "quit":
             cworld["status"] = "quitting"
         else:
@@ -38,8 +55,25 @@ def update(cworld, command):
             if "key 2" in cworld["player"]["inventory"]:
                 cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["right"]
             else:
-                print("the door is locked")
-                return "retry"
+                if cworld["player"]["door-tries"]["ub3"] == 0:
+                    print("the door is locked")
+                    cworld["player"]["door-tries"]["ub3"] += 1
+                    return "retry"
+                elif cworld["player"]["door-tries"]["ub3"] == 1:
+                    print("the door is still locked")
+                    cworld["player"]["door-tries"]["ub3"] += 1
+                    return "retry"
+                elif cworld["player"]["door-tries"]["ub3"] == 2:
+                    print("i said its still locked")
+                    cworld["player"]["door-tries"]["ub3"] += 1
+                    return "retry"
+                elif cworld["player"]["door-tries"]["ub3"] == 3:
+                    print("okay okay fine. you kick the door open. geez.")
+                    cworld["player"]["door-tries"]["ub3"] += 1
+                    cworld["player"]["door-tries"]["kicked-in"] += 1
+                    cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["right"]
+                elif cworld["player"]["door-tries"]["ub3"] == 4:
+                    cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["right"]
         elif command == "quit":
             cworld["status"] = "quitting"
         else:
@@ -52,8 +86,13 @@ def update(cworld, command):
             if "dash" in cworld["player"]["inventory"]:
                 cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["up"]
             else:
-                print("you can't get over the gap")
-                return "retry"
+                if cworld["player"]["gap-tries"]["udc"] == 0:
+                    print("you can't get over the gap")
+                    cworld["player"]["gap-tries"]["udc"] += 1
+                    return "retry"
+                elif cworld["player"]["gap-tries"]["udc"] == 1:
+                    print("you jump in the gap and die\ni told you it was too wide")
+                    cworld["status"] = "lose"
         elif command == "quit":
             cworld["status"] = "quitting"
         else:
@@ -80,8 +119,13 @@ def update(cworld, command):
             if "dash" in cworld["player"]["inventory"]:
                 cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["left"]
             else:
-                print("you can't get over the gap")
-                return "retry"
+                if cworld["player"]["gap-tries"]["ldc"] == 0:
+                    print("you can't get over the gap")
+                    cworld["player"]["gap-tries"]["ldc"] += 1
+                    return "retry"
+                elif cworld["player"]["gap-tries"]["ldc"] == 1:
+                    print("you jump in the gap and die\ni told you it was too wide")
+                    cworld["status"] = "lose"
         elif command == "quit":
             cworld["status"] = "quitting"
         else:
@@ -94,8 +138,17 @@ def update(cworld, command):
             if "mirrorwalk" in cworld["player"]["inventory"]:
                 cworld["player"]["location"] = cworld["map"][cworld["player"]["location"]]["next"]["inspect mirror"]
             else:
-                print("its a mirror")
-                return "retry"
+                if cworld["player"]["mirror-tries"] == 0:
+                    print("its a mirror")
+                    cworld["player"]["mirror-tries"] += 1
+                    return "retry"
+                elif cworld["player"]["mirror-tries"] == 1:
+                    print("be careful, you might break it")
+                    cworld["player"]["mirror-tries"] += 1
+                    return "retry"
+                elif cworld["player"]["mirror-tries"] == 2:
+                    print("you broke the mirror\nyou needed that mirror")
+                    cworld["status"] = "lose"
         elif command == "quit":
             cworld["status"] = "quitting"
         else:

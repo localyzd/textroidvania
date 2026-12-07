@@ -9,7 +9,17 @@ def createWorld():
         "inputs": 0,
         "player": {
             "inventory": [],
-            "location": "start"
+            "location": "start",
+            "door-tries": {
+                "rb3": 0,
+                "ub3": 0,
+                "kicked-in": 0
+            },
+            "gap-tries": {
+                "udc": 0,
+                "ldc": 0
+            },
+            "mirror-tries": 0
         },
         "map": {
             "start": {
